@@ -36,7 +36,39 @@
         h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
         .container { max-width: 480px; margin: 0 auto; padding: 0 20px; }
 
-        .golden-dust { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+        /* ===== НЕОНОВЫЕ ЗНАКИ ВОПРОСА НА ФОНЕ ===== */
+        .neon-questions {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .neon-q {
+            position: absolute;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--neon-purple);
+            text-shadow: 0 0 10px var(--neon-purple), 0 0 25px var(--neon-pink), 0 0 40px rgba(255, 42, 133, 0.4);
+            opacity: 0.12;
+            animation: float-q linear infinite;
+            user-select: none;
+        }
+        @keyframes float-q {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.08; }
+            50% { transform: translateY(-40px) rotate(20deg); opacity: 0.22; }
+        }
+
+        /* ===== ОБЫЧНАЯ ЗОЛОТАЯ ПЫЛЬ (фон) ===== */
+        .golden-dust {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
         .particle {
             position: absolute;
             background: radial-gradient(circle, #ffd700 0%, #ffed4e 50%, transparent 70%);
@@ -50,54 +82,151 @@
             90% { opacity: 1; }
             100% { transform: translateY(-100px) translateX(100px) scale(1); opacity: 0; }
         }
+
+        /* ===== ВИХРЬ ЗОЛОТОЙ ПЫЛЬЦЫ ВОКРУГ КОРОБКИ ===== */
+        .vortex-container {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .vortex-particle {
+            position: absolute;
+            background: radial-gradient(circle, #fff4a3 0%, #ffd700 60%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ffd700, 0 0 15px #ffed4e, 0 0 25px rgba(255, 215, 0, 0.6);
+            animation: orbit linear infinite;
+        }
+        @keyframes orbit {
+            0% {
+                transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg) scale(0.5);
+                opacity: 0.3;
+            }
+            25% { opacity: 1; }
+            50% {
+                transform: rotate(180deg) translateX(var(--orbit-radius)) rotate(-180deg) scale(1.2);
+                opacity: 0.9;
+            }
+            75% { opacity: 1; }
+            100% {
+                transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg) scale(0.5);
+                opacity: 0.3;
+            }
+        }
+
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* ===== HEADER — ИСПРАВЛЕНО ПЕРЕКРЫТИЕ ===== */
         header {
-            padding: 20px 0; position: sticky; top: 0; z-index: 100;
-            background: rgba(10, 1, 24, 0.9); backdrop-filter: blur(15px);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 1, 24, 0.92);
+            backdrop-filter: blur(15px);
             border-bottom: 1px solid rgba(255, 42, 133, 0.2);
         }
+        header .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
         .logo {
-            text-align: center; font-size: 22px; font-weight: 700;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
             background: linear-gradient(90deg, var(--neon-pink), var(--neon-lilac));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             text-shadow: 0 0 20px rgba(255, 42, 133, 0.5);
+            padding-right: 70px; /* освобождаем место для корзины */
+            line-height: 1.3;
         }
         .cart-header {
-            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
-            background: var(--bg-card); border: 1px solid var(--neon-purple);
-            padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: bold;
-            cursor: pointer; box-shadow: var(--glow-purple); transition: 0.3s;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-card);
+            border: 1px solid var(--neon-purple);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--glow-purple);
+            transition: 0.3s;
+            white-space: nowrap;
         }
         .cart-header:active { transform: translateY(-50%) scale(0.95); }
 
-        .hero { text-align: center; padding: 40px 0 30px; position: relative; z-index: 2; }
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 40px 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-emoji-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
         .hero-emoji {
-            font-size: 100px; margin-bottom: 20px; display: inline-block;
+            font-size: 100px;
+            display: inline-block;
             filter: drop-shadow(0 0 30px var(--neon-purple)) drop-shadow(0 0 60px var(--neon-pink));
             animation: float 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
         }
         @keyframes float {
             0%, 100% { transform: translateY(0) rotate(-3deg); }
             50% { transform: translateY(-15px) rotate(3deg); }
         }
         .hero h1 {
-            font-size: 36px; margin-bottom: 10px;
+            font-size: 36px;
+            margin-bottom: 10px;
             background: linear-gradient(90deg, #fff, var(--neon-lilac));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .hero-subtitle { font-size: 16px; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5; }
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
         .price-tag {
-            font-size: 28px; font-weight: 700; color: var(--neon-lilac);
-            text-shadow: 0 0 15px var(--neon-purple); margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--neon-lilac);
+            text-shadow: 0 0 15px var(--neon-purple);
+            margin-bottom: 20px;
         }
-        .price-tag span { font-size: 14px; color: var(--text-muted); display: block; margin-top: 5px; }
+        .price-tag span {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 5px;
+        }
         .main-btn {
             background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
-            color: white; border: none; padding: 18px 40px; font-size: 18px; font-weight: bold;
-            border-radius: 30px; cursor: pointer; box-shadow: var(--glow-pink);
-            transition: 0.3s; font-family: 'Fredoka', sans-serif;
-            animation: pulse 2s infinite; width: 100%; max-width: 300px;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: var(--glow-pink);
+            transition: 0.3s;
+            font-family: 'Fredoka', sans-serif;
+            animation: pulse 2s infinite;
+            width: 100%;
+            max-width: 300px;
         }
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.7); }
@@ -107,12 +236,22 @@
         .main-btn:active { transform: scale(0.95); }
 
         .features, .reviews { padding: 30px 0; position: relative; z-index: 2; }
-        .section-title { text-align: center; font-size: 26px; margin-bottom: 25px; color: #fff; text-shadow: 0 0 15px var(--neon-purple); }
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: #fff;
+            text-shadow: 0 0 15px var(--neon-purple);
+        }
         .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         .feature-card {
-            background: var(--bg-card); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
-            padding: 20px 15px; text-align: center; transition: 0.3s;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px 15px;
+            text-align: center;
+            transition: 0.3s;
         }
         .feature-card:active { border-color: var(--neon-pink); box-shadow: var(--glow-pink); }
         .feature-icon { font-size: 36px; margin-bottom: 10px; }
@@ -120,73 +259,196 @@
         .feature-card p { font-size: 12px; color: var(--text-muted); }
 
         .add-review-btn {
-            background: transparent; border: 2px solid var(--neon-purple);
-            color: var(--neon-lilac); padding: 12px 25px; border-radius: 25px;
-            font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; transition: 0.3s;
+            background: transparent;
+            border: 2px solid var(--neon-purple);
+            color: var(--neon-lilac);
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: 0.3s;
         }
         .add-review-btn:active { background: var(--neon-purple); color: white; }
 
         .modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.9); z-index: 1000; overflow-y: auto;
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
         }
         .modal.active { display: block; }
         .modal-content {
-            max-width: 480px; margin: 20px auto; background: var(--bg-dark);
-            border: 1px solid var(--neon-purple); border-radius: 25px;
-            padding: 30px 20px; box-shadow: var(--glow-purple);
+            max-width: 480px;
+            margin: 20px auto;
+            background: var(--bg-dark);
+            border: 1px solid var(--neon-purple);
+            border-radius: 25px;
+            padding: 30px 20px;
+            box-shadow: var(--glow-purple);
         }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
         .modal-title { font-size: 24px; color: var(--neon-lilac); }
         .close-btn {
-            background: transparent; border: none; color: var(--neon-pink);
-            font-size: 28px; cursor: pointer; width: 40px; height: 40px;
-            display: flex; align-items: center; justify-content: center;
+            background: transparent;
+            border: none;
+            color: var(--neon-pink);
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px; height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 8px; color: var(--neon-lilac); font-weight: 600; font-size: 14px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--neon-lilac);
+            font-weight: 600;
+            font-size: 14px;
+        }
         .form-group input, .form-group textarea {
-            width: 100%; background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px; padding: 14px; color: white; font-size: 16px;
-            font-family: 'Nunito', sans-serif; transition: 0.3s;
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Nunito', sans-serif;
+            transition: 0.3s;
         }
         .form-group input:focus, .form-group textarea:focus {
-            outline: none; border-color: var(--neon-pink); box-shadow: 0 0 10px rgba(255, 42, 133, 0.3);
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 10px rgba(255, 42, 133, 0.3);
         }
-        .quantity-control { display: flex; align-items: center; gap: 15px; background: var(--bg-card); border-radius: 12px; padding: 5px; }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 5px;
+        }
         .qty-btn {
-            background: var(--neon-purple); border: none; color: white;
-            width: 40px; height: 40px; border-radius: 10px; font-size: 20px;
-            font-weight: bold; cursor: pointer; transition: 0.3s;
+            background: var(--neon-purple);
+            border: none;
+            color: white;
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
         }
         .qty-btn:active { transform: scale(0.9); }
         .qty-value { flex: 1; text-align: center; font-size: 20px; font-weight: bold; }
         .note { font-size: 12px; color: var(--text-muted); margin-top: 5px; font-style: italic; }
+
+        /* ===== СТАТИЧНАЯ ПОДСКАЗКА В ФОРМЕ ЗАКАЗА ===== */
+        .order-hint {
+            background: linear-gradient(135deg, rgba(176, 38, 255, 0.15), rgba(255, 42, 133, 0.1));
+            border: 1px dashed var(--neon-purple);
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 18px;
+            margin-bottom: 5px;
+        }
+        .order-hint p {
+            font-size: 13px;
+            color: var(--neon-lilac);
+            line-height: 1.5;
+            margin: 4px 0;
+        }
+        .order-hint p:first-child {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .order-hint .hint-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .order-hint .hint-num {
+            background: var(--neon-pink);
+            color: white;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
         .submit-btn {
             background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
-            color: white; border: none; padding: 16px; font-size: 18px; font-weight: bold;
-            border-radius: 25px; cursor: pointer; width: 100%; margin-top: 20px;
-            box-shadow: var(--glow-pink); font-family: 'Fredoka', sans-serif;
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: var(--glow-pink);
+            font-family: 'Fredoka', sans-serif;
         }
         .submit-btn:active { transform: scale(0.95); }
 
         .toast {
-            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
-            background: var(--neon-purple); color: white; padding: 15px 30px; border-radius: 25px;
-            font-weight: bold; box-shadow: var(--glow-purple); opacity: 0; transition: 0.4s;
-            z-index: 2000; max-width: 90%; text-align: center;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--neon-purple);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: var(--glow-purple);
+            opacity: 0;
+            transition: 0.4s;
+            z-index: 2000;
+            max-width: 90%;
+            text-align: center;
         }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
         footer {
-            text-align: center; padding: 30px 20px; border-top: 1px solid rgba(255, 255, 255, 0.05);
-            color: var(--text-muted); font-size: 13px; position: relative; z-index: 2;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 13px;
+            position: relative;
+            z-index: 2;
         }
         .footer-emoji { font-size: 24px; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
+    <!-- Неоновые знаки вопроса на фоне -->
+    <div class="neon-questions" id="neonQuestions"></div>
+
+    <!-- Обычная золотая пыль (фон) -->
     <div class="golden-dust" id="goldenDust"></div>
 
     <header>
@@ -200,15 +462,19 @@
 
     <section class="hero">
         <div class="container">
-            <div class="hero-emoji">🎁</div>
+            <div class="hero-emoji-wrapper">
+                <div class="hero-emoji">🎁</div>
+                <!-- Вихрь золотой пыльцы вокруг коробки -->
+                <div class="vortex-container" id="vortex"></div>
+            </div>
             <h1>Mystery Box</h1>
             <p class="hero-subtitle">
                 Уникальный бокс с сюрпризом, собранный специально для тебя! 
-                Каждая коробка — это магия и восторг ✨
+                Ты не знаешь, что внутри, но точно будешь в восторге ✨
             </p>
             <div class="price-tag">
                 от 100 ₽
-                <span>Ты выбираешь сумму — я собираю магию!</span>
+                <span>Ты решаешь, сколько потратить — я решаю, чем удивить!</span>
             </div>
             <button class="main-btn" onclick="addToCart()">
                 🎁 Заказать Mystery Box
@@ -238,7 +504,7 @@
                 <div class="feature-card">
                     <div class="feature-icon">⚡</div>
                     <h3>Быстро</h3>
-                    <p>Соберу за 1-2 дня</p>
+                    <p>Соберу за 1–3 дня</p>
                 </div>
             </div>
         </div>
@@ -292,7 +558,16 @@
                     <input type="number" id="budget" required min="100" placeholder="100">
                     <p class="note">* Минимальная сумма — 100 рублей. Чем больше сумма, тем больше сюрпризов!</p>
                 </div>
-                <button type="submit" class="submit-btn">📩 Отправить заказ через MAX</button>
+
+                <!-- Статичная подсказка (не исчезает) -->
+                <div class="order-hint">
+                    <p>📋 Как отправить заказ:</p>
+                    <p class="hint-step"><span class="hint-num">1</span> Нажми кнопку ниже — текст заказа скопируется</p>
+                    <p class="hint-step"><span class="hint-num">2</span> Откроется MAX с чатом бота</p>
+                    <p class="hint-step"><span class="hint-num">3</span> Вставь текст в чат с Марьяной: долгое нажатие в поле ввода → «Вставить»</p>
+                </div>
+
+                <button type="submit" class="submit-btn">📩 Скопировать и открыть MAX</button>
             </form>
         </div>
     </div>
@@ -333,13 +608,16 @@
 
     <script>
         // ⚙️ Имя чат-бота в MAX (без @ и без https://)
-        const BOT_USERNAME = 'maryanaboxbot';
+        const BOT_USERNAME = 'MaryanaBoxBot';
 
-        let cartItems = parseInt(localStorage.getItem('maryana_cart') || '0');
-        let quantity = 1;
+        // Корзина начинается с 0 (используем новый ключ, чтобы старые данные не подтягивались)
+        let cartItems = 0;
+        localStorage.setItem('mbox_cart_v2', '0');
         document.getElementById('cart-count').textContent = cartItems;
 
-        // Маска для телефона
+        let quantity = 1;
+
+        // ===== МАСКА ТЕЛЕФОНА =====
         document.getElementById('phone').addEventListener('input', function(e) {
             let value = e.target.value.replace(/\D/g, '');
             if (value.length > 0) {
@@ -354,6 +632,29 @@
             e.target.value = formatted;
         });
 
+        // ===== НЕОНОВЫЕ ЗНАКИ ВОПРОСА =====
+        function createNeonQuestions() {
+            const container = document.getElementById('neonQuestions');
+            const symbols = ['?', '❓', '❔'];
+            const count = 18;
+            for (let i = 0; i < count; i++) {
+                const q = document.createElement('div');
+                q.className = 'neon-q';
+                q.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const size = Math.random() * 60 + 30;
+                q.style.fontSize = `${size}px`;
+                q.style.left = `${Math.random() * 100}%`;
+                q.style.top = `${Math.random() * 100}%`;
+                const duration = Math.random() * 10 + 12;
+                const delay = Math.random() * 10;
+                q.style.animationDuration = `${duration}s`;
+                q.style.animationDelay = `${delay}s`;
+                container.appendChild(q);
+            }
+        }
+        createNeonQuestions();
+
+        // ===== ОБЫЧНАЯ ЗОЛОТАЯ ПЫЛЬ =====
         function createGoldenDust() {
             const container = document.getElementById('goldenDust');
             for (let i = 0; i < 30; i++) {
@@ -370,6 +671,33 @@
         }
         createGoldenDust();
 
+        // ===== ВИХРЬ ЗОЛОТОЙ ПЫЛЬЦЫ ВОКРУГ КОРОБКИ =====
+        function createVortex() {
+            const vortex = document.getElementById('vortex');
+            const particleCount = 24;
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('div');
+                p.className = 'vortex-particle';
+                const size = Math.random() * 5 + 3;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                // Разные радиусы орбиты
+                const radius = 70 + Math.random() * 50;
+                p.style.setProperty('--orbit-radius', `${radius}px`);
+                // Разная скорость и задержка
+                const duration = 3 + Math.random() * 4;
+                const delay = (Math.random() * duration).toFixed(2);
+                p.style.animationDuration = `${duration}s`;
+                p.style.animationDelay = `-${delay}s`;
+                // Начальный угол (чтобы частицы были распределены по кругу)
+                const startAngle = (360 / particleCount) * i;
+                p.style.transform = `rotate(${startAngle}deg) translateX(${radius}px)`;
+                vortex.appendChild(p);
+            }
+        }
+        createVortex();
+
+        // ===== TOAST =====
         function showToast(message) {
             const toast = document.getElementById('toast');
             toast.textContent = message;
@@ -377,9 +705,10 @@
             setTimeout(() => toast.classList.remove('show'), 3500);
         }
 
+        // ===== КОРЗИНА =====
         function addToCart() {
             cartItems++;
-            localStorage.setItem('maryana_cart', cartItems);
+            localStorage.setItem('mbox_cart_v2', cartItems);
             document.getElementById('cart-count').textContent = cartItems;
             showToast('🎁 Бокс добавлен в корзину!');
             setTimeout(() => openCart(), 500);
@@ -400,6 +729,7 @@
             document.getElementById('quantity').textContent = quantity;
         }
 
+        // ===== ОФОРМЛЕНИЕ ЗАКАЗА =====
         function submitOrder(e) {
             e.preventDefault();
             const firstName = document.getElementById('firstName').value;
@@ -420,13 +750,12 @@
                 `💵 Итого: ${budget * quantity}₽\n\n` +
                 `✨ Жду свой бокс с нетерпением!`;
 
-            // Официальный диплинк на чат-бота в MAX
             const botUrl = `https://max.ru/${BOT_USERNAME}?start=order`;
 
-            // Кладём полный текст заказа в буфер обмена, чтобы покупатель вставил его в чат
+            // Копируем текст заказа в буфер обмена
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(orderMessage).then(() => {
-                    showToast('📋 Заказ скопирован! Вставь его в чат (долгое нажатие → Вставить)');
+                    showToast('📋 Заказ скопирован! Вставь его в чат с Марьяной');
                 }).catch(() => {
                     showToast('✨ Открываю чат с ботом...');
                 });
@@ -436,7 +765,7 @@
 
             setTimeout(() => {
                 window.location.href = botUrl;
-            }, 500);
+            }, 600);
 
             closeCart();
             document.getElementById('orderForm').reset();
@@ -444,6 +773,7 @@
             document.getElementById('quantity').textContent = 1;
         }
 
+        // ===== ОТЗЫВЫ =====
         function openReviewModal() {
             document.getElementById('reviewModal').classList.add('active');
             document.body.style.overflow = 'hidden';
