@@ -169,11 +169,7 @@
             box-shadow: var(--glow-pink); font-family: 'Fredoka', sans-serif;
         }
         .submit-btn:active { transform: scale(0.95); }
-        .max-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: rgba(0, 119, 255, 0.15); border: 1px solid rgba(0, 119, 255, 0.4);
-            padding: 6px 14px; border-radius: 20px; font-size: 12px; color: #7ab8ff; margin-top: 12px;
-        }
+
         .toast {
             position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
             background: var(--neon-purple); color: white; padding: 15px 30px; border-radius: 25px;
@@ -296,16 +292,7 @@
                     <input type="number" id="budget" required min="100" placeholder="100">
                     <p class="note">* Минимальная сумма — 100 рублей. Чем больше сумма, тем больше сюрпризов!</p>
                 </div>
-                
                 <button type="submit" class="submit-btn">📩 Отправить заказ через MAX</button>
-                
-                <!-- Новая подсказка для пользователя -->
-                <div style="text-align: center; margin-top: 15px; padding: 12px; background: rgba(176, 38, 255, 0.1); border-radius: 12px; border: 1px dashed var(--neon-purple);">
-                    <p style="font-size: 13px; color: var(--neon-lilac); margin: 0; line-height: 1.4;">
-                        💡 <b>Как это работает:</b><br>
-                        После нажатия откроется MAX. Текст заказа уже будет вставлен — <br>просто выбери чат с <b>Марьяной</b> и нажми отправить!
-                    </p>
-                </div>
             </form>
         </div>
     </div>
@@ -345,8 +332,8 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        // ⚙️ НАСТРОЙКА: вставь сюда свой код профиля MAX
-        const MAX_PROFILE_CODE = 'f9LHodD0cOIu';
+        // ⚙️ Имя чат-бота в MAX (без @ и без https://)
+        const BOT_USERNAME = 'MaryanaBoxBot';
 
         let cartItems = parseInt(localStorage.getItem('maryana_cart') || '0');
         let quantity = 1;
@@ -387,7 +374,7 @@
             const toast = document.getElementById('toast');
             toast.textContent = message;
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
+            setTimeout(() => toast.classList.remove('show'), 3500);
         }
 
         function addToCart() {
@@ -433,14 +420,22 @@
                 `💵 Итого: ${budget * quantity}₽\n\n` +
                 `✨ Жду свой бокс с нетерпением!`;
 
-            const encodedMessage = encodeURIComponent(orderMessage);
-            
-            // Официальный диплинк MAX для подстановки текста [[17]]
-               const maxShareUrl = `https://max.ru/MaryanaBoxBot?start=${encodedMessage}`;
-            
-            showToast('✨ Открываю MAX...');
+            // Официальный диплинк на чат-бота в MAX
+            const botUrl = `https://max.ru/${BOT_USERNAME}?start=order`;
+
+            // Кладём полный текст заказа в буфер обмена, чтобы покупатель вставил его в чат
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(orderMessage).then(() => {
+                    showToast('📋 Заказ скопирован! Вставь его в чат (долгое нажатие → Вставить)');
+                }).catch(() => {
+                    showToast('✨ Открываю чат с ботом...');
+                });
+            } else {
+                showToast('✨ Открываю чат с ботом...');
+            }
+
             setTimeout(() => {
-                window.open(maxShareUrl, '_blank');
+                window.location.href = botUrl;
             }, 500);
 
             closeCart();
@@ -470,7 +465,7 @@
             const savedReviews = JSON.parse(localStorage.getItem('maryana_reviews') || '[]');
             const reviewsSection = document.querySelector('.reviews .container');
             const addBtn = document.querySelector('.add-review-btn');
-            
+
             savedReviews.forEach(review => {
                 const reviewCard = document.createElement('div');
                 reviewCard.className = 'review-card';
