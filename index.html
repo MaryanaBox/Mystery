@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cute Mystery Box by Maryana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0118;
+            --bg-card: rgba(40, 15, 80, 0.5);
+            --neon-pink: #ff2a85;
+            --neon-purple: #b026ff;
+            --neon-lilac: #d8b4fe;
+            --neon-violet: #9d4edd;
+            --text-main: #ffffff;
+            --text-muted: #c9b8e8;
+            --glow-pink: 0 0 15px rgba(255, 42, 133, 0.6), 0 0 30px rgba(255, 42, 133, 0.3);
+            --glow-purple: 0 0 15px rgba(176, 38, 255, 0.6), 0 0 30px rgba(176, 38, 255, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(176, 38, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 42, 133, 0.1) 0%, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+        .container { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+
+        .golden-dust { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #ffd700 0%, #ffed4e 50%, transparent 70%);
+            border-radius: 50%;
+            animation: float-particle linear infinite;
+            box-shadow: 0 0 10px #ffd700, 0 0 20px #ffed4e;
+        }
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px) scale(1); opacity: 0; }
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        header {
+            padding: 20px 0; position: sticky; top: 0; z-index: 100;
+            background: rgba(10, 1, 24, 0.9); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 42, 133, 0.2);
+        }
+        .logo {
+            text-align: center; font-size: 22px; font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-lilac));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 42, 133, 0.5);
+        }
+        .cart-header {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            background: var(--bg-card); border: 1px solid var(--neon-purple);
+            padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: bold;
+            cursor: pointer; box-shadow: var(--glow-purple); transition: 0.3s;
+        }
+        .cart-header:active { transform: translateY(-50%) scale(0.95); }
+
+        .hero { text-align: center; padding: 40px 0 30px; position: relative; z-index: 2; }
+        .hero-emoji {
+            font-size: 100px; margin-bottom: 20px; display: inline-block;
+            filter: drop-shadow(0 0 30px var(--neon-purple)) drop-shadow(0 0 60px var(--neon-pink));
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+        .hero h1 {
+            font-size: 36px; margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, var(--neon-lilac));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle { font-size: 16px; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5; }
+        .price-tag {
+            font-size: 28px; font-weight: 700; color: var(--neon-lilac);
+            text-shadow: 0 0 15px var(--neon-purple); margin-bottom: 20px;
+        }
+        .price-tag span { font-size: 14px; color: var(--text-muted); display: block; margin-top: 5px; }
+        .main-btn {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white; border: none; padding: 18px 40px; font-size: 18px; font-weight: bold;
+            border-radius: 30px; cursor: pointer; box-shadow: var(--glow-pink);
+            transition: 0.3s; font-family: 'Fredoka', sans-serif;
+            animation: pulse 2s infinite; width: 100%; max-width: 300px;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 42, 133, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0); }
+        }
+        .main-btn:active { transform: scale(0.95); }
+
+        .features, .reviews { padding: 30px 0; position: relative; z-index: 2; }
+        .section-title { text-align: center; font-size: 26px; margin-bottom: 25px; color: #fff; text-shadow: 0 0 15px var(--neon-purple); }
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .feature-card {
+            background: var(--bg-card); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+            padding: 20px 15px; text-align: center; transition: 0.3s;
+        }
+        .feature-card:active { border-color: var(--neon-pink); box-shadow: var(--glow-pink); }
+        .feature-icon { font-size: 36px; margin-bottom: 10px; }
+        .feature-card h3 { font-size: 14px; margin-bottom: 5px; color: var(--neon-lilac); }
+        .feature-card p { font-size: 12px; color: var(--text-muted); }
+
+        .add-review-btn {
+            background: transparent; border: 2px solid var(--neon-purple);
+            color: var(--neon-lilac); padding: 12px 25px; border-radius: 25px;
+            font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; transition: 0.3s;
+        }
+        .add-review-btn:active { background: var(--neon-purple); color: white; }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9); z-index: 1000; overflow-y: auto;
+        }
+        .modal.active { display: block; }
+        .modal-content {
+            max-width: 480px; margin: 20px auto; background: var(--bg-dark);
+            border: 1px solid var(--neon-purple); border-radius: 25px;
+            padding: 30px 20px; box-shadow: var(--glow-purple);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .modal-title { font-size: 24px; color: var(--neon-lilac); }
+        .close-btn {
+            background: transparent; border: none; color: var(--neon-pink);
+            font-size: 28px; cursor: pointer; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--neon-lilac); font-weight: 600; font-size: 14px; }
+        .form-group input, .form-group textarea {
+            width: 100%; background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px; padding: 14px; color: white; font-size: 16px;
+            font-family: 'Nunito', sans-serif; transition: 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--neon-pink); box-shadow: 0 0 10px rgba(255, 42, 133, 0.3);
+        }
+        .quantity-control { display: flex; align-items: center; gap: 15px; background: var(--bg-card); border-radius: 12px; padding: 5px; }
+        .qty-btn {
+            background: var(--neon-purple); border: none; color: white;
+            width: 40px; height: 40px; border-radius: 10px; font-size: 20px;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .qty-btn:active { transform: scale(0.9); }
+        .qty-value { flex: 1; text-align: center; font-size: 20px; font-weight: bold; }
+        .note { font-size: 12px; color: var(--text-muted); margin-top: 5px; font-style: italic; }
+        .submit-btn {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white; border: none; padding: 16px; font-size: 18px; font-weight: bold;
+            border-radius: 25px; cursor: pointer; width: 100%; margin-top: 20px;
+            box-shadow: var(--glow-pink); font-family: 'Fredoka', sans-serif;
+        }
+        .submit-btn:active { transform: scale(0.95); }
+        .max-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(0, 119, 255, 0.15); border: 1px solid rgba(0, 119, 255, 0.4);
+            padding: 6px 14px; border-radius: 20px; font-size: 12px; color: #7ab8ff; margin-top: 12px;
+        }
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: var(--neon-purple); color: white; padding: 15px 30px; border-radius: 25px;
+            font-weight: bold; box-shadow: var(--glow-purple); opacity: 0; transition: 0.4s;
+            z-index: 2000; max-width: 90%; text-align: center;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        footer {
+            text-align: center; padding: 30px 20px; border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted); font-size: 13px; position: relative; z-index: 2;
+        }
+        .footer-emoji { font-size: 24px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="golden-dust" id="goldenDust"></div>
+
+    <header>
+        <div class="container">
+            <div class="logo">🎁 Cute Mystery Box by Maryana</div>
+            <div class="cart-header" onclick="openCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-emoji">🎁</div>
+            <h1>Mystery Box</h1>
+            <p class="hero-subtitle">
+                Уникальный бокс с сюрпризом, собранный специально для тебя! 
+                Каждая коробка — это магия и восторг ✨
+            </p>
+            <div class="price-tag">
+                от 100 ₽
+                <span>Ты выбираешь сумму — я собираю магию!</span>
+            </div>
+            <button class="main-btn" onclick="addToCart()">
+                🎁 Заказать Mystery Box
+            </button>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Почему мой бокс?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Уникальный</h3>
+                    <p>Каждый бокс собирается вручную</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💝</div>
+                    <h3>С душой</h3>
+                    <p>Подбираю с любовью и вниманием</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Под твой бюджет</h3>
+                    <p>От 100 рублей и выше</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Быстро</h3>
+                    <p>Соберу за 1-2 дня</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы одноклассников</h2>
+            <button class="add-review-btn" onclick="openReviewModal()">
+                ✍️ Оставить отзыв
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-emoji">💜</div>
+        <p>Сделано с любовью by Maryana</p>
+        <p style="margin-top: 10px; font-size: 11px;">© 2026 Cute Mystery Box</p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🛒 Оформление заказа</h2>
+                <button class="close-btn" onclick="closeCart()">✕</button>
+            </div>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Имя *</label>
+                    <input type="text" id="firstName" required placeholder="Введи своё имя">
+                </div>
+                <div class="form-group">
+                    <label>Фамилия *</label>
+                    <input type="text" id="lastName" required placeholder="Введи фамилию">
+                </div>
+                <div class="form-group">
+                    <label>Номер телефона *</label>
+                    <input type="tel" id="phone" required placeholder="+7 (___) ___-__-__" maxlength="18">
+                </div>
+                <div class="form-group">
+                    <label>Количество боксов</label>
+                    <div class="quantity-control">
+                        <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+                        <div class="qty-value" id="quantity">1</div>
+                        <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Сумма на бокс *</label>
+                    <input type="number" id="budget" required min="100" placeholder="100">
+                    <p class="note">* Минимальная сумма — 100 рублей. Чем больше сумма, тем больше сюрпризов!</p>
+                </div>
+                
+                <button type="submit" class="submit-btn">📩 Отправить заказ через MAX</button>
+                
+                <!-- Новая подсказка для пользователя -->
+                <div style="text-align: center; margin-top: 15px; padding: 12px; background: rgba(176, 38, 255, 0.1); border-radius: 12px; border: 1px dashed var(--neon-purple);">
+                    <p style="font-size: 13px; color: var(--neon-lilac); margin: 0; line-height: 1.4;">
+                        💡 <b>Как это работает:</b><br>
+                        После нажатия откроется MAX. Текст заказа уже будет вставлен — <br>просто выбери чат с <b>Марьяной</b> и нажми отправить!
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">⭐ Оставить отзыв</h2>
+                <button class="close-btn" onclick="closeReview()">✕</button>
+            </div>
+            <form onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label>Твоё имя</label>
+                    <input type="text" id="reviewName" required placeholder="Как тебя зовут?">
+                </div>
+                <div class="form-group">
+                    <label>Оценка</label>
+                    <div style="display: flex; gap: 10px; justify-content: center; margin: 15px 0;">
+                        <span class="star-btn" onclick="setRating(1)" data-rating="1" style="cursor:pointer; font-size: 24px;">⭐</span>
+                        <span class="star-btn" onclick="setRating(2)" data-rating="2" style="cursor:pointer; font-size: 24px;">⭐</span>
+                        <span class="star-btn" onclick="setRating(3)" data-rating="3" style="cursor:pointer; font-size: 24px;">⭐</span>
+                        <span class="star-btn" onclick="setRating(4)" data-rating="4" style="cursor:pointer; font-size: 24px;">⭐</span>
+                        <span class="star-btn" onclick="setRating(5)" data-rating="5" style="cursor:pointer; font-size: 24px;">⭐</span>
+                    </div>
+                    <input type="hidden" id="rating" value="5">
+                </div>
+                <div class="form-group">
+                    <label>Твой отзыв</label>
+                    <textarea id="reviewText" required placeholder="Расскажи, что тебе понравилось?" rows="3"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">💜 Отправить отзыв</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ⚙️ НАСТРОЙКА: вставь сюда свой код профиля MAX
+        const MAX_PROFILE_CODE = 'f9LHodD0cOIu';
+
+        let cartItems = parseInt(localStorage.getItem('maryana_cart') || '0');
+        let quantity = 1;
+        document.getElementById('cart-count').textContent = cartItems;
+
+        // Маска для телефона
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value[0] === '8') value = '7' + value.slice(1);
+                if (value[0] !== '7') value = '7' + value;
+            }
+            let formatted = '+7';
+            if (value.length > 1) formatted += ' (' + value.substring(1, 4);
+            if (value.length >= 4) formatted += ') ' + value.substring(4, 7);
+            if (value.length >= 7) formatted += '-' + value.substring(7, 9);
+            if (value.length >= 9) formatted += '-' + value.substring(9, 11);
+            e.target.value = formatted;
+        });
+
+        function createGoldenDust() {
+            const container = document.getElementById('goldenDust');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                particle.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(particle);
+            }
+        }
+        createGoldenDust();
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function addToCart() {
+            cartItems++;
+            localStorage.setItem('maryana_cart', cartItems);
+            document.getElementById('cart-count').textContent = cartItems;
+            showToast('🎁 Бокс добавлен в корзину!');
+            setTimeout(() => openCart(), 500);
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeQty(delta) {
+            quantity = Math.max(1, quantity + delta);
+            document.getElementById('quantity').textContent = quantity;
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const phone = document.getElementById('phone').value;
+            const budget = parseInt(document.getElementById('budget').value);
+
+            if (budget < 100) {
+                showToast('⚠️ Минимальная сумма 100 рублей!');
+                return;
+            }
+
+            const orderMessage = `🎁 НОВЫЙ ЗАКАЗ — Cute Mystery Box!\n\n` +
+                `👤 Имя: ${firstName} ${lastName}\n` +
+                `📱 Телефон: ${phone}\n` +
+                `📦 Количество боксов: ${quantity}\n` +
+                `💰 Сумма на бокс: ${budget}₽\n` +
+                `💵 Итого: ${budget * quantity}₽\n\n` +
+                `✨ Жду свой бокс с нетерпением!`;
+
+            const encodedMessage = encodeURIComponent(orderMessage);
+            
+            // Официальный диплинк MAX для подстановки текста [[17]]
+               const maxShareUrl = `https://max.ru/MaryanaBoxBot?start=${encodedMessage}`;
+            
+            showToast('✨ Открываю MAX...');
+            setTimeout(() => {
+                window.open(maxShareUrl, '_blank');
+            }, 500);
+
+            closeCart();
+            document.getElementById('orderForm').reset();
+            quantity = 1;
+            document.getElementById('quantity').textContent = 1;
+        }
+
+        function openReviewModal() {
+            document.getElementById('reviewModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReview() {
+            document.getElementById('reviewModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function setRating(rating) {
+            document.getElementById('rating').value = rating;
+            document.querySelectorAll('.star-btn').forEach((star, index) => {
+                star.style.opacity = index < rating ? '1' : '0.3';
+            });
+        }
+
+        function loadReviews() {
+            const savedReviews = JSON.parse(localStorage.getItem('maryana_reviews') || '[]');
+            const reviewsSection = document.querySelector('.reviews .container');
+            const addBtn = document.querySelector('.add-review-btn');
+            
+            savedReviews.forEach(review => {
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'review-card';
+                reviewCard.style.cssText = 'background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 20px; margin-bottom: 15px; animation: fadeIn 0.5s ease;';
+                reviewCard.innerHTML = `
+                    <div class="review-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span class="review-author" style="font-weight: bold; color: var(--neon-lilac);">${review.name}</span>
+                        <span class="stars" style="color: #ffd700; font-size: 16px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);">${'⭐'.repeat(review.rating)}</span>
+                    </div>
+                    <p class="review-text" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;">"${review.text}"</p>
+                `;
+                reviewsSection.insertBefore(reviewCard, addBtn);
+            });
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('reviewName').value;
+            const rating = parseInt(document.getElementById('rating').value);
+            const text = document.getElementById('reviewText').value;
+
+            const newReview = { name, rating, text };
+            const savedReviews = JSON.parse(localStorage.getItem('maryana_reviews') || '[]');
+            savedReviews.unshift(newReview);
+            localStorage.setItem('maryana_reviews', JSON.stringify(savedReviews));
+
+            loadReviews();
+            showToast('💜 Спасибо за отзыв!');
+            closeReview();
+            e.target.reset();
+            setRating(5);
+        }
+
+        setRating(5);
+        loadReviews();
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
