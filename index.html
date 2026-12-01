@@ -749,8 +749,11 @@
     <div class="garland" id="garland"></div>
     <div class="firework-container" id="fireworkContainer"></div>
 
-    <audio id="John-Williams" loop preload="auto">
-        <source src="John-Williams.mp3" type="audio/mpeg">
+    <!-- AUDIO PLAYER -->
+    <!-- ВАЖНО: Убедись, что файл christmas-song.mp3 лежит рядом с index.html -->
+    <audio id="jingleBells" loop preload="auto">
+        <source src="christmas-song.mp3" type="audio/mpeg">
+        Твой браузер не поддерживает аудиоплеер.
     </audio>
 
     <header>
@@ -810,7 +813,7 @@
                 от 100 ₽
                 <span>Ты решаешь, сколько потратить — я решаю, чем удивить!</span>
             </div>
-            <button class="main-btn" onclick="addToCart()">
+            <button class="main-btn" onclick="handleOrderClick()">
                 🎁 Заказать Mystery Box
             </button>
         </div>
@@ -960,6 +963,9 @@
         localStorage.setItem('mbox_cart_v2', '0');
         document.getElementById('cart-count').textContent = cartItems;
         let quantity = 1;
+
+        // Элемент аудио
+        const audioPlayer = document.getElementById('jingleBells');
 
         document.getElementById('phone').addEventListener('input', function(e) {
             let value = e.target.value.replace(/\D/g, '');
@@ -1151,14 +1157,37 @@
             setTimeout(() => toast.classList.remove('show'), 3500);
         }
 
-        function addToCart() {
+        // НОВАЯ ЛОГИКА ДЛЯ КНОПКИ ЗАКАЗА
+        function handleOrderClick() {
+            // 1. Добавляем в корзину визуально
             cartItems++;
             localStorage.setItem('mbox_cart_v2', cartItems);
             document.getElementById('cart-count').textContent = cartItems;
-            showToast('🎁 Бокс добавлен в корзину!');
-            const audio = document.getElementById('jingleBells');
-            audio.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
+            
+            // 2. Запускаем музыку
+            playMusic();
+            
+            // 3. Показываем тост и открываем форму
+            showToast('🎁 Бокс добавлен! Слушай праздничную атмосферу...');
             setTimeout(() => openCart(), 500);
+        }
+
+        function playMusic() {
+            try {
+                audioPlayer.currentTime = 0; // Начинаем сначала
+                audioPlayer.play().catch(error => {
+                    console.log("Автозапуск заблокирован браузером:", error);
+                    // Если блокировка автозапуска, попробуем запустить при следующем клике пользователя
+                    // Но обычно клик по кнопке считается взаимодействием пользователем, так что должно сработать
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function stopMusic() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
         }
 
         function openCart() {
@@ -1169,6 +1198,8 @@
         function closeCart() {
             document.getElementById('cartModal').classList.remove('active');
             document.body.style.overflow = 'auto';
+            // Опционально: остановить музыку если закрыли окно без заказа? 
+            // Нет, пусть играет, пока не ушли на MAX
         }
 
         function changeQty(delta) {
@@ -1196,24 +1227,33 @@
                 `💵 Итого: ${budget * quantity}₽\n\n` +
                 `✨ Жду свой бокс с нетерпением!`;
 
+            // 1. Копируем текст
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(orderMessage).then(() => {
-                    showToast('📋 Заказ скопирован! Вставь его в чат с Марьяной');
-                }).catch(() => {
-                    showToast('✨ Открываю профиль MAX...');
+                    showToast('📋 Заказ скопирован! Сейчас открою MAX...');
+                    
+                    // 2. Пауза перед переходом (чтобы показать тост и дать времени скопировать)
+                    setTimeout(() => {
+                        // 3. ОСТАНОВИТЬ МУЗЫКУ
+                        stopMusic();
+                        
+                        // 4. ПЕРЕХОД В МЕССЕНДЖЕР
+                        window.location.href = `https://max.ru/u/${MAX_PROFILE_LINK}`;
+                    }, 1500); // 1.5 секунды паузы
+                }).catch(err => {
+                    console.error('Ошибка копирования:', err);
+                    showToast('❌ Не удалось скопировать. Попробуй снова.');
                 });
             } else {
-                showToast('✨ Открываю профиль MAX...');
+                showToast('❌ Браузер не поддерживает автосканирование. Скопируй вручную.');
+                // В этом случае тоже останавливаем музыку и идем дальше, но без копии
+                 setTimeout(() => {
+                    stopMusic();
+                    window.location.href = `https://max.ru/u/${MAX_PROFILE_LINK}`;
+                }, 1500);
             }
 
-            const audio = document.getElementById('jingleBells');
-            audio.pause();
-            audio.currentTime = 0;
-
-            setTimeout(() => {
-                window.location.href = `https://max.ru/u/${MAX_PROFILE_LINK}`;
-            }, 600);
-
+            // Закрываем форму
             closeCart();
             document.getElementById('orderForm').reset();
             quantity = 1;
