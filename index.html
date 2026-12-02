@@ -1,8 +1,3 @@
-Вот обновленный код. Я заменил старую ссылку на вашу полную ссылку профиля `https://max.ru/u/f9LHodD0cOLhwlGmwJSnGzp4GI3Hqf9xsR-0P2EbKGZK2HoUHGH5_LAKzWE`.
-
-Теперь при нажатии кнопки «Скопировать и отправить» заказ будет копироваться в буфер обмена, а затем откроется именно этот профиль.
-
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -13,15 +8,10 @@
     <style>
         :root {
             --bg-dark: #0a0118;
-            --bg-card: rgba(40, 15, 80, 0.5);
+            --bg-card: rgba(40, 15, 80, 0.6);
             --neon-pink: #ff2a85;
             --neon-purple: #b026ff;
             --neon-lilac: #d8b4fe;
-            --neon-violet: #9d4edd;
-            --text-main: #ffffff;
-            --text-muted: #c9b8e8;
-            --glow-pink: 0 0 15px rgba(255, 42, 133, 0.6), 0 0 30px rgba(255, 42, 133, 0.3);
-            --glow-purple: 0 0 15px rgba(176, 38, 255, 0.6), 0 0 30px rgba(176, 38, 255, 0.3);
             --christmas-red: #ff1744;
             --christmas-green: #00c853;
             --christmas-gold: #ffd700;
@@ -37,14 +27,14 @@
             background-image: 
                 radial-gradient(circle at 20% 30%, rgba(176, 38, 255, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 80% 70%, rgba(255, 42, 133, 0.1) 0%, transparent 50%);
-            color: var(--text-main);
+            color: #ffffff;
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
         }
 
         h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
-        .container { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+        .container { max-width: 480px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 10; }
 
         /* ===== HEADER ===== */
         header {
@@ -52,7 +42,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(10, 1, 24, 0.9);
+            background: rgba(10, 1, 24, 0.95);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid rgba(255, 42, 133, 0.2);
         }
@@ -85,12 +75,12 @@
             font-size: 14px;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: var(--glow-purple);
-            transition: 0.3s;
+            z-index: 101;
+            transition: 0.2s;
         }
         .cart-header:active { transform: translateY(-50%) scale(0.95); }
 
-        /* ===== РЕТРО-СЧЁТЧИК ПОД HEADER ===== */
+        /* ===== ТАЙМЕР ===== */
         .countdown-wrapper {
             display: flex;
             justify-content: center;
@@ -98,98 +88,62 @@
             position: relative;
             z-index: 99;
         }
-        
         .retro-countdown {
             background: linear-gradient(180deg, #1a0a00 0%, #0d0500 100%);
             border: 3px solid #2a1500;
             border-radius: 12px;
             padding: 10px 18px;
-            box-shadow: 
-                0 0 25px rgba(255, 140, 0, 0.4),
-                0 10px 30px rgba(0, 0, 0, 0.8),
-                0 15px 40px rgba(255, 102, 0, 0.3),
-                inset 0 0 20px rgba(0, 0, 0, 0.8);
-            position: relative;
+            box-shadow: 0 0 25px rgba(255, 140, 0, 0.4);
             max-width: 380px;
             width: 100%;
         }
-        
-        .retro-countdown::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 10%;
-            right: 10%;
-            height: 15px;
-            background: radial-gradient(ellipse at center, rgba(255, 140, 0, 0.6) 0%, transparent 70%);
-            filter: blur(5px);
-            pointer-events: none;
-        }
-        
         .retro-countdown-label {
             font-family: 'Mountains of Christmas', cursive;
             font-size: 11px;
             color: var(--nixie-orange);
             text-align: center;
             margin-bottom: 8px;
-            text-shadow: 0 0 8px var(--nixie-glow);
             letter-spacing: 1px;
         }
-        
         .retro-countdown-display {
             display: flex;
             align-items: center;
             gap: 4px;
             justify-content: center;
         }
-        
         .retro-digit-group {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 3px;
         }
-        
         .retro-digit {
             background: #0a0500;
             color: var(--nixie-orange);
-            font-family: 'Share Tech Mono', 'Courier New', monospace;
+            font-family: 'Share Tech Mono', monospace;
             font-size: 24px;
             font-weight: bold;
-            padding: 5px 10px;
+            padding: 5px 8px;
             border-radius: 6px;
-            text-shadow: 0 0 10px var(--nixie-glow), 0 0 20px var(--nixie-orange);
-            box-shadow: 
-                0 5px 15px rgba(255, 140, 0, 0.3),
-                inset 0 0 10px rgba(0, 0, 0, 0.9),
-                inset 0 2px 5px rgba(255, 140, 0, 0.2);
-            min-width: 36px;
+            text-shadow: 0 0 10px var(--nixie-glow);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
+            min-width: 34px;
             text-align: center;
             border: 1px solid #331a00;
-            letter-spacing: 2px;
         }
-        
         .retro-digit-label {
             font-size: 9px;
             color: rgba(255, 140, 0, 0.7);
             text-transform: uppercase;
-            letter-spacing: 1px;
         }
-        
         .retro-separator {
             color: var(--nixie-orange);
             font-size: 22px;
             font-weight: bold;
-            text-shadow: 0 0 10px var(--nixie-glow);
-            animation: blink-separator 1s ease-in-out infinite;
-            margin: 0 2px;
-            padding-bottom: 15px;
+            animation: blink-separator 1s infinite;
+            padding-top: 2px;
         }
-        
-        @keyframes blink-separator {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
+        @keyframes blink-separator { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
         
         .retro-newyear {
             display: none;
@@ -197,135 +151,51 @@
             font-size: 18px;
             color: var(--nixie-orange);
             text-align: center;
-            text-shadow: 0 0 15px var(--nixie-glow), 0 0 30px var(--christmas-red);
-            animation: newYearPulse 1s ease-in-out infinite;
-            padding: 10px 0;
+            animation: newYearPulse 1s infinite;
         }
-        
-        @keyframes newYearPulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.9; }
-        }
+        @keyframes newYearPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
-        /* ===== НЕОНОВЫЕ ЁЛОЧНЫЕ ШАРЫ ===== */
-        .neon-ornaments {
+        /* ===== ФОНОВЫЕ ЭФФЕКТЫ (НЕ БЛОКИРУЮТ КЛИКИ) ===== */
+        .snow-container, .garland, .golden-dust, .neon-ornaments, .firework-container {
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 0;
+            pointer-events: none; /* ВАЖНО: Пропускает клики сквозь эффекты */
             overflow: hidden;
         }
-        .neon-ornament {
-            position: absolute;
-            width: 50px;
-            height: 60px;
-            animation: float-ornament linear infinite;
-            user-select: none;
-        }
-        .ornament-ball {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), var(--neon-purple) 40%, rgba(176, 38, 255, 0.6));
-            box-shadow: 0 0 15px var(--neon-purple), 0 0 30px var(--neon-pink), inset 0 0 20px rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: #fff;
-            text-shadow: 0 0 10px #fff;
-            position: relative;
-        }
-        .ornament-ball::before {
-            content: '';
-            position: absolute;
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 12px;
-            height: 10px;
-            background: var(--christmas-gold);
-            border-radius: 3px 3px 0 0;
-            box-shadow: 0 0 10px var(--christmas-gold);
-        }
-        .ornament-ball::after {
-            content: '';
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 8px;
-            background: var(--christmas-gold);
-        }
-        @keyframes float-ornament {
-            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
-            50% { transform: translateY(-30px) rotate(15deg); opacity: 0.35; }
-        }
+        .snow-container { z-index: 1; }
+        .golden-dust { z-index: 1; }
+        .neon-ornaments { z-index: 0; }
+        .garland { z-index: 50; }
+        .firework-container { z-index: 200; display: none; }
+        .firework-container.active { display: block; }
 
-        /* ===== ПАДАЮЩИЙ СНЕГ ===== */
-        .snow-container {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
         .snowflake {
             position: absolute;
             top: -10px;
             color: #fff;
-            font-size: 14px;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
             animation: fall linear infinite;
-            opacity: 0.8;
         }
         @keyframes fall {
-            0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(100vh) translateX(100px) rotate(360deg); opacity: 0.3; }
+            0% { transform: translateY(-10px) translateX(0); opacity: 1; }
+            100% { transform: translateY(100vh) translateX(50px); opacity: 0.3; }
         }
 
-        /* ===== ГИРЛЯНДА ===== */
-        .garland {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 50;
-            overflow: hidden;
-        }
         .garland-light {
             position: absolute;
-            width: 12px;
-            height: 12px;
+            width: 12px; height: 12px;
             border-radius: 50%;
-            animation: garland-blink 1.5s ease-in-out infinite;
-            box-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+            animation: garland-blink 1.5s infinite;
+            box-shadow: 0 0 10px currentColor;
         }
-        @keyframes garland-blink {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.8); }
-        }
+        @keyframes garland-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-        /* ===== ЗОЛОТАЯ ПЫЛЬ ===== */
-        .golden-dust {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
         .particle {
             position: absolute;
             background: radial-gradient(circle, #ffd700 0%, #ffed4e 50%, transparent 70%);
             border-radius: 50%;
             animation: float-particle linear infinite;
-            box-shadow: 0 0 10px #ffd700, 0 0 20px #ffed4e;
+            box-shadow: 0 0 10px #ffd700;
         }
         @keyframes float-particle {
             0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
@@ -334,88 +204,91 @@
             100% { transform: translateY(-100px) translateX(100px) scale(1); opacity: 0; }
         }
 
-        /* ===== ВИХРЬ ВОКРУГ КОРОБКИ ===== */
-        .vortex-container {
+        .neon-ornament {
             position: absolute;
-            top: 50%; left: 50%;
-            width: 0; height: 0;
-            pointer-events: none;
-            z-index: 3;
+            width: 50px; height: 60px;
+            animation: float-ornament linear infinite;
+        }
+        .ornament-ball {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), var(--neon-purple) 40%, rgba(176, 38, 255, 0.6));
+            box-shadow: 0 0 15px var(--neon-purple), 0 0 30px var(--neon-pink);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px; font-weight: 700; color: #fff;
+            position: relative;
+        }
+        .ornament-ball::before {
+            content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+            width: 12px; height: 10px; background: var(--christmas-gold); border-radius: 3px 3px 0 0;
+        }
+        .ornament-ball::after {
+            content: ''; position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 8px; background: var(--christmas-gold);
+        }
+        @keyframes float-ornament {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+            50% { transform: translateY(-30px) rotate(15deg); opacity: 0.35; }
+        }
+
+        .vortex-container {
+            position: absolute; top: 50%; left: 50%; width: 0; height: 0; pointer-events: none; z-index: 3;
         }
         .vortex-particle {
             position: absolute;
             background: radial-gradient(circle, #fff4a3 0%, #ffd700 60%, transparent 100%);
             border-radius: 50%;
-            box-shadow: 0 0 8px #ffd700, 0 0 15px #ffed4e, 0 0 25px rgba(255, 215, 0, 0.6);
+            box-shadow: 0 0 8px #ffd700, 0 0 15px #ffed4e;
             animation: orbit linear infinite;
         }
         @keyframes orbit {
-            0% {
-                transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg) scale(0.5);
-                opacity: 0.3;
-            }
-            50% {
-                transform: rotate(180deg) translateX(var(--orbit-radius)) rotate(-180deg) scale(1.2);
-                opacity: 0.9;
-            }
-            100% {
-                transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg) scale(0.5);
-                opacity: 0.3;
-            }
+            0% { transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg) scale(0.5); opacity: 0.3; }
+            50% { transform: rotate(180deg) translateX(var(--orbit-radius)) rotate(-180deg) scale(1.2); opacity: 0.9; }
+            100% { transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg) scale(0.5); opacity: 0.3; }
         }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* ===== HERO ===== */
-        .hero { text-align: center; padding: 40px 0 30px; position: relative; z-index: 2; }
-        .hero-emoji-wrapper {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 20px;
+        .firework-particle {
+            position: absolute; width: 4px; height: 4px; border-radius: 50%;
+            animation: firework-explode 1.5s ease-out forwards;
         }
+        @keyframes firework-explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero { text-align: center; padding: 40px 0 30px; position: relative; z-index: 10; }
+        .hero-emoji-wrapper { position: relative; display: inline-block; margin-bottom: 20px; }
         .hero-emoji {
-            font-size: 100px;
-            display: inline-block;
+            font-size: 100px; display: inline-block;
             filter: drop-shadow(0 0 30px var(--neon-purple)) drop-shadow(0 0 60px var(--neon-pink));
-            animation: float 3s ease-in-out infinite;
-            position: relative;
-            z-index: 2;
+            animation: float 3s ease-in-out infinite; position: relative; z-index: 2;
         }
         @keyframes float {
             0%, 100% { transform: translateY(0) rotate(-3deg); }
             50% { transform: translateY(-15px) rotate(3deg); }
         }
         .hero h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
+            font-size: 36px; margin-bottom: 10px;
             background: linear-gradient(90deg, #fff, var(--neon-lilac));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .hero-subtitle { font-size: 16px; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5; }
+        .hero-subtitle { font-size: 16px; color: #c9b8e8; margin-bottom: 25px; line-height: 1.5; }
         .price-tag {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--neon-lilac);
-            text-shadow: 0 0 15px var(--neon-purple);
-            margin-bottom: 20px;
+            font-size: 28px; font-weight: 700; color: var(--neon-lilac);
+            text-shadow: 0 0 15px var(--neon-purple); margin-bottom: 20px;
         }
-        .price-tag span { font-size: 14px; color: var(--text-muted); display: block; margin-top: 5px; }
+        .price-tag span { font-size: 14px; color: #c9b8e8; display: block; margin-top: 5px; }
+        
         .main-btn {
             background: linear-gradient(45deg, var(--christmas-red), var(--christmas-green));
-            color: white;
-            border: none;
-            padding: 18px 40px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 30px;
-            cursor: pointer;
+            color: white; border: none; padding: 18px 40px; font-size: 18px; font-weight: bold;
+            border-radius: 30px; cursor: pointer;
             box-shadow: 0 0 20px rgba(255, 23, 68, 0.5), 0 0 40px rgba(0, 200, 83, 0.3);
-            transition: 0.3s;
-            font-family: 'Fredoka', sans-serif;
-            animation: pulse-christmas 2s infinite;
-            width: 100%;
-            max-width: 300px;
+            transition: 0.3s; font-family: 'Fredoka', sans-serif;
+            animation: pulse-christmas 2s infinite; width: 100%; max-width: 300px;
+            position: relative; z-index: 20; /* Гарантирует кликабельность */
         }
         @keyframes pulse-christmas {
             0% { box-shadow: 0 0 0 0 rgba(255, 23, 68, 0.7); }
@@ -424,217 +297,90 @@
         }
         .main-btn:active { transform: scale(0.95); }
 
-        .features, .reviews { padding: 30px 0; position: relative; z-index: 2; }
+        /* ===== FEATURES & REVIEWS ===== */
+        .features, .reviews { padding: 30px 0; position: relative; z-index: 10; }
         .section-title { text-align: center; font-size: 26px; margin-bottom: 25px; color: #fff; text-shadow: 0 0 15px var(--neon-purple); }
         .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         .feature-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 20px 15px;
-            text-align: center;
-            transition: 0.3s;
+            background: var(--bg-card); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+            padding: 20px 15px; text-align: center; transition: 0.3s;
         }
-        .feature-card:active { border-color: var(--neon-pink); box-shadow: var(--glow-pink); }
+        .feature-card:active { border-color: var(--neon-pink); box-shadow: 0 0 15px rgba(255, 42, 133, 0.6); }
         .feature-icon { font-size: 36px; margin-bottom: 10px; }
         .feature-card h3 { font-size: 14px; margin-bottom: 5px; color: var(--neon-lilac); }
-        .feature-card p { font-size: 12px; color: var(--text-muted); }
+        .feature-card p { font-size: 12px; color: #c9b8e8; }
 
         .add-review-btn {
-            background: transparent;
-            border: 2px solid var(--neon-purple);
-            color: var(--neon-lilac);
-            padding: 12px 25px;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 15px;
-            transition: 0.3s;
+            background: transparent; border: 2px solid var(--neon-purple); color: var(--neon-lilac);
+            padding: 12px 25px; border-radius: 25px; font-weight: bold; cursor: pointer;
+            width: 100%; margin-top: 15px; transition: 0.3s; position: relative; z-index: 20;
         }
         .add-review-btn:active { background: var(--neon-purple); color: white; }
-
-        .review-note {
-            text-align: center;
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 10px;
-            font-style: italic;
-            opacity: 0.7;
-        }
+        .review-note { text-align: center; font-size: 12px; color: #c9b8e8; margin-top: 10px; font-style: italic; opacity: 0.7; }
 
         /* ===== МОДАЛЬНЫЕ ОКНА ===== */
         .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 1000;
-            overflow-y: auto;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9); z-index: 1000; overflow-y: auto;
         }
         .modal.active { display: block; }
         .modal-content {
-            max-width: 480px;
-            margin: 20px auto;
+            max-width: 480px; margin: 20px auto;
             background: linear-gradient(135deg, rgba(10, 1, 24, 0.95), rgba(40, 15, 80, 0.9));
-            border: 2px solid var(--christmas-gold);
-            border-radius: 25px;
-            padding: 30px 20px;
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4), 0 0 60px rgba(255, 23, 68, 0.2);
-            position: relative;
-            overflow: hidden;
+            border: 2px solid var(--christmas-gold); border-radius: 25px; padding: 30px 20px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4); position: relative; overflow: hidden;
         }
-        .modal-content::before {
-            content: '🎄';
-            position: absolute;
-            top: 10px;
-            left: 15px;
-            font-size: 24px;
-            opacity: 0.6;
-        }
-        .modal-content::after {
-            content: '🎄';
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 24px;
-            opacity: 0.6;
-            transform: scaleX(-1);
-        }
+        .modal-content::before { content: '🎄'; position: absolute; top: 10px; left: 15px; font-size: 24px; opacity: 0.6; }
+        .modal-content::after { content: '🎄'; position: absolute; top: 10px; right: 15px; font-size: 24px; opacity: 0.6; transform: scaleX(-1); }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-        .modal-title {
-            font-size: 24px;
-            color: var(--christmas-gold);
-            text-shadow: 0 0 15px var(--christmas-gold);
-            font-family: 'Mountains of Christmas', cursive;
-        }
+        .modal-title { font-size: 24px; color: var(--christmas-gold); text-shadow: 0 0 15px var(--christmas-gold); font-family: 'Mountains of Christmas', cursive; }
         .close-btn {
-            background: transparent;
-            border: none;
-            color: var(--neon-pink);
-            font-size: 28px;
-            cursor: pointer;
-            width: 40px; height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: transparent; border: none; color: var(--neon-pink); font-size: 28px;
+            cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
         }
         .form-group { margin-bottom: 20px; }
         .form-group label { display: block; margin-bottom: 8px; color: var(--neon-lilac); font-weight: 600; font-size: 14px; }
         .form-group input, .form-group textarea {
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            border-radius: 12px;
-            padding: 14px;
-            color: white;
-            font-size: 16px;
-            font-family: 'Nunito', sans-serif;
-            transition: 0.3s;
+            width: 100%; background: var(--bg-card); border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px; padding: 14px; color: white; font-size: 16px; font-family: 'Nunito', sans-serif; transition: 0.3s;
         }
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--christmas-gold);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-        }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--christmas-gold); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
         .quantity-control { display: flex; align-items: center; gap: 15px; background: var(--bg-card); border-radius: 12px; padding: 5px; }
         .qty-btn {
-            background: var(--christmas-red);
-            border: none;
-            color: white;
-            width: 40px; height: 40px;
-            border-radius: 10px;
-            font-size: 20px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
+            background: var(--christmas-red); border: none; color: white; width: 40px; height: 40px;
+            border-radius: 10px; font-size: 20px; font-weight: bold; cursor: pointer; transition: 0.3s;
         }
         .qty-btn:active { transform: scale(0.9); }
         .qty-value { flex: 1; text-align: center; font-size: 20px; font-weight: bold; }
-        .note { font-size: 12px; color: var(--text-muted); margin-top: 5px; font-style: italic; }
+        .note { font-size: 12px; color: #c9b8e8; margin-top: 5px; font-style: italic; }
         .submit-btn {
             background: linear-gradient(45deg, var(--christmas-red), var(--christmas-green));
-            color: white;
-            border: none;
-            padding: 16px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 25px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 20px;
-            box-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
-            font-family: 'Fredoka', sans-serif;
+            color: white; border: none; padding: 16px; font-size: 18px; font-weight: bold;
+            border-radius: 25px; cursor: pointer; width: 100%; margin-top: 20px;
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.5); font-family: 'Fredoka', sans-serif;
+            position: relative; z-index: 20;
         }
         .submit-btn:active { transform: scale(0.95); }
         .max-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(0, 119, 255, 0.15);
-            border: 1px solid rgba(0, 119, 255, 0.4);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            color: #7ab8ff;
-            margin-top: 12px;
+            display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 119, 255, 0.15);
+            border: 1px solid rgba(0, 119, 255, 0.4); padding: 6px 14px; border-radius: 20px;
+            font-size: 12px; color: #7ab8ff; margin-top: 12px;
         }
         .toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: var(--christmas-red);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 25px;
-            font-weight: bold;
-            box-shadow: 0 0 20px rgba(255, 23, 68, 0.6);
-            opacity: 0;
-            transition: 0.4s;
-            z-index: 2000;
-            max-width: 90%;
-            text-align: center;
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: var(--christmas-red); color: white; padding: 15px 30px; border-radius: 25px;
+            font-weight: bold; box-shadow: 0 0 20px rgba(255, 23, 68, 0.6); opacity: 0;
+            transition: 0.4s; z-index: 2000; max-width: 90%; text-align: center;
         }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
         footer {
-            text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
-            font-size: 13px;
-            position: relative;
-            z-index: 2;
+            text-align: center; padding: 30px 20px; border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #c9b8e8; font-size: 13px; position: relative; z-index: 10;
         }
         .footer-emoji { font-size: 24px; margin-bottom: 10px; }
 
-        /* ===== ФЕЙЕРВЕРК ===== */
-        .firework-container {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 100;
-            overflow: hidden;
-            display: none;
-        }
-        .firework-container.active { display: block; }
-        .firework-particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            animation: firework-explode 1.5s ease-out forwards;
-        }
-        @keyframes firework-explode {
-            0% { transform: translate(0, 0) scale(1); opacity: 1; }
-            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-        }
-
-        /* ===== АДАПТИВНОСТЬ ===== */
         @media (max-width: 400px) {
             .logo { font-size: 18px; padding-right: 60px; }
             .retro-digit { font-size: 18px; min-width: 28px; padding: 4px 6px; }
@@ -643,7 +389,6 @@
             .retro-countdown-label { font-size: 10px; }
             .hero-emoji { font-size: 80px; }
         }
-        
         @media (max-width: 360px) {
             .logo { font-size: 16px; padding-right: 55px; }
             .cart-header { padding: 6px 10px; font-size: 12px; right: 10px; }
@@ -691,9 +436,7 @@
                     <div class="retro-digit-label">с</div>
                 </div>
             </div>
-            <div class="retro-newyear" id="newYearMessage">
-                🎉 С Новым годом, друзья! 🎉
-            </div>
+            <div class="retro-newyear" id="newYearMessage">🎉 С Новым годом, друзья! 🎉</div>
         </div>
     </div>
 
@@ -704,17 +447,9 @@
                 <div class="vortex-container" id="vortex"></div>
             </div>
             <h1>Mystery Box</h1>
-            <p class="hero-subtitle">
-                Уникальный бокс с сюрпризом, собранный специально для тебя! 
-                Ты не знаешь, что внутри, но точно будешь в восторге ✨
-            </p>
-            <div class="price-tag">
-                от 100 ₽
-                <span>Ты решаешь, сколько потратить — я решаю, чем удивить!</span>
-            </div>
-            <button class="main-btn" onclick="addToCart()">
-                🎁 Заказать Mystery Box
-            </button>
+            <p class="hero-subtitle">Уникальный бокс с сюрпризом, собранный специально для тебя! Ты не знаешь, что внутри, но точно будешь в восторге ✨</p>
+            <div class="price-tag">от 100 ₽<span>Ты решаешь, сколько потратить — я решаю, чем удивить!</span></div>
+            <button class="main-btn" onclick="addToCart()">🎁 Заказать Mystery Box</button>
         </div>
     </section>
 
@@ -722,26 +457,10 @@
         <div class="container">
             <h2 class="section-title">Почему мой бокс?</h2>
             <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🎨</div>
-                    <h3>Уникальный</h3>
-                    <p>Каждый бокс собирается вручную</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💝</div>
-                    <h3>С душой</h3>
-                    <p>Подбираю с любовью и вниманием</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎯</div>
-                    <h3>Под твой бюджет</h3>
-                    <p>От 100 рублей и выше</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Быстро</h3>
-                    <p>Соберу за 1-2 дня</p>
-                </div>
+                <div class="feature-card"><div class="feature-icon">🎨</div><h3>Уникальный</h3><p>Каждый бокс собирается вручную</p></div>
+                <div class="feature-card"><div class="feature-icon">💝</div><h3>С душой</h3><p>Подбираю с любовью и вниманием</p></div>
+                <div class="feature-card"><div class="feature-icon">🎯</div><h3>Под твой бюджет</h3><p>От 100 рублей и выше</p></div>
+                <div class="feature-card"><div class="feature-icon">⚡</div><h3>Быстро</h3><p>Соберу за 1-2 дня</p></div>
             </div>
         </div>
     </section>
@@ -750,9 +469,7 @@
         <div class="container">
             <h2 class="section-title">Отзывы одноклассников</h2>
             <div id="reviewsList"></div>
-            <button class="add-review-btn" onclick="openReviewModal()">
-                ✍️ Оставить отзыв
-            </button>
+            <button class="add-review-btn" onclick="openReviewModal()">✍️ Оставить отзыв</button>
             <p class="review-note">💌 Твой отзыв будет отправлен Марьяне на модерацию и опубликован в канале</p>
         </div>
     </section>
@@ -763,6 +480,7 @@
         <p style="margin-top: 10px; font-size: 11px;">© 2026 Cute Mystery Box</p>
     </footer>
 
+    <!-- МОДАЛКА КОРЗИНЫ -->
     <div class="modal" id="cartModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -795,9 +513,7 @@
                     <input type="number" id="budget" required min="100" placeholder="100">
                     <p class="note">* Минимальная сумма — 100 рублей. Чем больше сумма, тем больше сюрпризов!</p>
                 </div>
-
                 <button type="submit" class="submit-btn">📩 Скопировать и открыть MAX</button>
-
                 <div style="text-align: center; margin-top: 15px;">
                     <div class="max-badge">💬 Заказ будет отправлен в профиль MAX</div>
                 </div>
@@ -805,6 +521,7 @@
         </div>
     </div>
 
+    <!-- МОДАЛКА ОТЗЫВА -->
     <div class="modal" id="reviewModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -819,11 +536,11 @@
                 <div class="form-group">
                     <label>Оценка</label>
                     <div style="display: flex; gap: 10px; justify-content: center; margin: 15px 0;">
-                        <span class="star-btn" onclick="setRating(1)" data-rating="1" style="cursor:pointer; font-size: 24px;">⭐</span>
-                        <span class="star-btn" onclick="setRating(2)" data-rating="2" style="cursor:pointer; font-size: 24px;">⭐</span>
-                        <span class="star-btn" onclick="setRating(3)" data-rating="3" style="cursor:pointer; font-size: 24px;">⭐</span>
-                        <span class="star-btn" onclick="setRating(4)" data-rating="4" style="cursor:pointer; font-size: 24px;">⭐</span>
-                        <span class="star-btn" onclick="setRating(5)" data-rating="5" style="cursor:pointer; font-size: 24px;">⭐</span>
+                        <span class="star-btn" onclick="setRating(1)" data-rating="1" style="cursor:pointer; font-size: 24px; opacity: 1;">⭐</span>
+                        <span class="star-btn" onclick="setRating(2)" data-rating="2" style="cursor:pointer; font-size: 24px; opacity: 1;">⭐</span>
+                        <span class="star-btn" onclick="setRating(3)" data-rating="3" style="cursor:pointer; font-size: 24px; opacity: 1;">⭐</span>
+                        <span class="star-btn" onclick="setRating(4)" data-rating="4" style="cursor:pointer; font-size: 24px; opacity: 1;">⭐</span>
+                        <span class="star-btn" onclick="setRating(5)" data-rating="5" style="cursor:pointer; font-size: 24px; opacity: 1;">⭐</span>
                     </div>
                     <input type="hidden" id="rating" value="5">
                 </div>
@@ -842,11 +559,10 @@
         // ⚙️ ПОЛНАЯ ССЫЛКА НА ПРОФИЛЬ В MAX
         const PROFILE_URL = 'https://max.ru/u/f9LHodD0cOLhwlGmwJSnGzp4GI3Hqf9xsR-0P2EbKGZK2HoUHGH5_LAKzWE';
 
-        // ИСПРАВЛЕНИЕ 1: Принудительный сброс корзины в 0 при загрузке страницы
+        // 1. СБРОС КОРЗИНЫ В 0
         let cartItems = 0;
         localStorage.setItem('maryana_cart', '0');
         document.getElementById('cart-count').textContent = cartItems;
-
         let quantity = 1;
 
         // Маска для телефона
@@ -866,7 +582,8 @@
 
         // ===== НОВОГОДНИЙ ТАЙМЕР =====
         function updateCountdown() {
-            const targetDate = new Date('2026-12-31T17:00:00Z');
+            // Целевая дата: 31 декабря 2026 года, 23:59:59
+            const targetDate = new Date('2026-12-31T23:59:59');
             const now = new Date();
             const diff = targetDate - now;
 
@@ -930,17 +647,14 @@
         // ===== НЕОНОВЫЕ ЁЛОЧНЫЕ ШАРЫ =====
         function createNeonOrnaments() {
             const container = document.getElementById('neonOrnaments');
-            const count = 15;
-            for (let i = 0; i < count; i++) {
+            for (let i = 0; i < 15; i++) {
                 const ornament = document.createElement('div');
                 ornament.className = 'neon-ornament';
                 ornament.innerHTML = '<div class="ornament-ball">?</div>';
                 ornament.style.left = `${Math.random() * 100}%`;
                 ornament.style.top = `${Math.random() * 100}%`;
-                const duration = Math.random() * 10 + 12;
-                const delay = Math.random() * 10;
-                ornament.style.animationDuration = `${duration}s`;
-                ornament.style.animationDelay = `${delay}s`;
+                ornament.style.animationDuration = `${Math.random() * 10 + 12}s`;
+                ornament.style.animationDelay = `${Math.random() * 10}s`;
                 container.appendChild(ornament);
             }
         }
@@ -950,18 +664,15 @@
         function createSnow() {
             const container = document.getElementById('snowContainer');
             const snowflakes = ['❄', '❅', '❆', '•'];
-            const count = 50;
-            for (let i = 0; i < count; i++) {
+            for (let i = 0; i < 50; i++) {
                 const flake = document.createElement('div');
                 flake.className = 'snowflake';
                 flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
                 flake.style.left = `${Math.random() * 100}%`;
                 flake.style.fontSize = `${Math.random() * 10 + 8}px`;
                 flake.style.opacity = Math.random() * 0.6 + 0.4;
-                const duration = Math.random() * 10 + 10;
-                const delay = Math.random() * 10;
-                flake.style.animationDuration = `${duration}s`;
-                flake.style.animationDelay = `${delay}s`;
+                flake.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                flake.style.animationDelay = `${Math.random() * 10}s`;
                 container.appendChild(flake);
             }
         }
@@ -986,7 +697,6 @@
 
                 const perimeter = 2 * (width + height);
                 const position = (i / lightCount) * perimeter;
-
                 let x, y;
                 if (position < width) { x = position; y = 0; }
                 else if (position < width + height) { x = width; y = position - width; }
@@ -1020,8 +730,7 @@
         // ===== ВИХРЬ ВОКРУГ КОРОБКИ =====
         function createVortex() {
             const vortex = document.getElementById('vortex');
-            const particleCount = 24;
-            for (let i = 0; i < particleCount; i++) {
+            for (let i = 0; i < 24; i++) {
                 const p = document.createElement('div');
                 p.className = 'vortex-particle';
                 const size = Math.random() * 5 + 3;
@@ -1033,7 +742,7 @@
                 const delay = (Math.random() * duration).toFixed(2);
                 p.style.animationDuration = `${duration}s`;
                 p.style.animationDelay = `-${delay}s`;
-                const startAngle = (360 / particleCount) * i;
+                const startAngle = (360 / 24) * i;
                 p.style.transform = `rotate(${startAngle}deg) translateX(${radius}px)`;
                 vortex.appendChild(p);
             }
@@ -1070,10 +779,9 @@
             document.getElementById('quantity').textContent = quantity;
         }
 
-        // ===== ОФОРМЛЕНИЕ ЗАКАЗА (с переходом по вашей ссылке) =====
+        // ===== ОФОРМЛЕНИЕ ЗАКАЗА =====
         function submitOrder(e) {
             e.preventDefault();
-            
             const firstName = document.getElementById('firstName').value;
             const lastName = document.getElementById('lastName').value;
             const phone = document.getElementById('phone').value;
@@ -1092,7 +800,6 @@
                 `💵 Итого: ${budget * quantity}₽\n\n` +
                 `✨ Жду свой бокс с нетерпением!`;
 
-            // Копируем текст заказа в буфер обмена
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(orderMessage).then(() => {
                     showToast('📋 Заказ скопирован! Вставь его в чат');
@@ -1104,7 +811,6 @@
             }
 
             setTimeout(() => {
-                // Используем вашу полную ссылку
                 window.location.href = PROFILE_URL;
             }, 600);
 
@@ -1132,22 +838,19 @@
             });
         }
 
-        // ===== ОТЗЫВЫ (локально + отправка в профиль) =====
         function loadReviews() {
             const savedReviews = JSON.parse(localStorage.getItem('maryana_reviews') || '[]');
             const reviewsList = document.getElementById('reviewsList');
             reviewsList.innerHTML = '';
-            
             savedReviews.forEach(review => {
                 const reviewCard = document.createElement('div');
-                reviewCard.className = 'review-card';
                 reviewCard.style.cssText = 'background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 20px; padding: 20px; margin-bottom: 15px; animation: fadeIn 0.5s ease;';
                 reviewCard.innerHTML = `
-                    <div class="review-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <span class="review-author" style="font-weight: bold; color: var(--christmas-gold);">🎅 ${review.name}</span>
-                        <span class="stars" style="color: #ffd700; font-size: 16px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);">${'⭐'.repeat(review.rating)}</span>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span style="font-weight: bold; color: var(--christmas-gold);">🎅 ${review.name}</span>
+                        <span style="color: #ffd700; font-size: 16px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);">${'⭐'.repeat(review.rating)}</span>
                     </div>
-                    <p class="review-text" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;">"${review.text}"</p>
+                    <p style="font-size: 14px; color: #c9b8e8; line-height: 1.5;">"${review.text}"</p>
                 `;
                 reviewsList.appendChild(reviewCard);
             });
@@ -1155,25 +858,16 @@
 
         function submitReview(e) {
             e.preventDefault();
-            
             const name = document.getElementById('reviewName').value;
             const rating = parseInt(document.getElementById('rating').value);
             const text = document.getElementById('reviewText').value;
 
-            // 1. Сохраняем отзыв локально (виден только автору)
             const newReview = { name, rating, text, date: new Date().toLocaleDateString('ru-RU') };
             const savedReviews = JSON.parse(localStorage.getItem('maryana_reviews') || '[]');
             savedReviews.unshift(newReview);
             localStorage.setItem('maryana_reviews', JSON.stringify(savedReviews));
 
-            // 2. Открываем профиль MAX для отправки отзыва
-            const reviewMessage = `⭐ НОВЫЙ ОТЗЫВ — Cute Mystery Box!\n\n` +
-                `👤 Автор: ${name}\n` +
-                `⭐ Оценка: ${'⭐'.repeat(rating)} (${rating}/5)\n` +
-                `📝 Текст: "${text}"\n` +
-                `📅 Дата: ${newReview.date}\n\n` +
-                `💜 Отправлено с сайта`;
-
+            const reviewMessage = `⭐ НОВЫЙ ОТЗЫВ — Cute Mystery Box!\n\n👤 Автор: ${name}\n⭐ Оценка: ${rating}/5\n📝 Текст: "${text}"\n📅 Дата: ${newReview.date}`;
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(reviewMessage);
             }
@@ -1200,11 +894,7 @@
             }
         }
 
-        window.addEventListener('resize', () => {
-            createGarland();
-        });
+        window.addEventListener('resize', () => { createGarland(); });
     </script>
-
 </body>
 </html>
-```
