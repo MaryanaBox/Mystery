@@ -794,7 +794,8 @@
                 <button type="submit" class="submit-btn">📩 Скопировать и открыть MAX</button>
 
                 <div style="text-align: center; margin-top: 15px;">
-                    <div class="max-badge">💬 Заказ придёт боту MaryanaBoxBot в MAX</div>
+                    <!-- Обновлено: убрана упоминание бота, так как он не работает -->
+                    <div class="max-badge">💬 Заказ будет отправлен в профиль MAX</div>
                 </div>
             </form>
         </div>
@@ -834,12 +835,16 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        // ⚙️ Имя чат-бота в MAX (без @ и без https://)
-        const BOT_USERNAME = 'se15207560';
+        // ⚙️ Имя профиля в MAX (без @ и без https://)
+        const MAX_USERNAME = 'se15207560';
 
-        let cartItems = parseInt(localStorage.getItem('maryana_cart') || '0');
-        let quantity = 1;
+        // ИСПРАВЛЕНИЕ 1: Принудительный сброс корзины в 0 при загрузке страницы
+        // Это убирает старые "залипшие" значения (2, 3, 4, 5) из localStorage
+        let cartItems = 0;
+        localStorage.setItem('maryana_cart', '0');
         document.getElementById('cart-count').textContent = cartItems;
+
+        let quantity = 1;
 
         // Маска для телефона
         document.getElementById('phone').addEventListener('input', function(e) {
@@ -1062,7 +1067,7 @@
             document.getElementById('quantity').textContent = quantity;
         }
 
-        // ===== ОФОРМЛЕНИЕ ЗАКАЗА (с ботом MaryanaBoxBot) =====
+        // ===== ОФОРМЛЕНИЕ ЗАКАЗА (с переходом в профиль MAX) =====
         function submitOrder(e) {
             e.preventDefault();
             
@@ -1084,22 +1089,22 @@
                 `💵 Итого: ${budget * quantity}₽\n\n` +
                 `✨ Жду свой бокс с нетерпением!`;
 
-            // Диплинк на чат-бота
-            const botUrl = `https://max.ru/${BOT_USERNAME}?start=order`;
+            // ИСПРАВЛЕНИЕ 2: Открываем профиль пользователя, а не чат-бота
+            const profileUrl = `https://max.ru/${MAX_USERNAME}`;
 
             // Копируем текст заказа в буфер обмена
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(orderMessage).then(() => {
-                    showToast('📋 Заказ скопирован! Вставь его в чат с ботом');
+                    showToast('📋 Заказ скопирован! Вставь его в чат');
                 }).catch(() => {
-                    showToast('✨ Открываю чат с ботом...');
+                    showToast('✨ Открываю профиль MAX...');
                 });
             } else {
-                showToast('✨ Открываю чат с ботом...');
+                showToast('✨ Открываю профиль MAX...');
             }
 
             setTimeout(() => {
-                window.location.href = botUrl;
+                window.location.href = profileUrl;
             }, 600);
 
             closeCart();
@@ -1126,7 +1131,7 @@
             });
         }
 
-        // ===== ОТЗЫВЫ (локально + отправка боту) =====
+        // ===== ОТЗЫВЫ (локально + отправка в профиль) =====
         function loadReviews() {
             const savedReviews = JSON.parse(localStorage.getItem('maryana_reviews') || '[]');
             const reviewsList = document.getElementById('reviewsList');
@@ -1160,7 +1165,7 @@
             savedReviews.unshift(newReview);
             localStorage.setItem('maryana_reviews', JSON.stringify(savedReviews));
 
-            // 2. Отправляем отзыв боту MaryanaBoxBot
+            // 2. Открываем профиль MAX для отправки отзыва
             const reviewMessage = `⭐ НОВЫЙ ОТЗЫВ — Cute Mystery Box!\n\n` +
                 `👤 Автор: ${name}\n` +
                 `⭐ Оценка: ${'⭐'.repeat(rating)} (${rating}/5)\n` +
@@ -1168,14 +1173,17 @@
                 `📅 Дата: ${newReview.date}\n\n` +
                 `💜 Отправлено с сайта`;
 
-            const encodedReview = encodeURIComponent(reviewMessage);
-            const maxReviewUrl = `https://max.ru/${BOT_USERNAME}?start=${encodedReview}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(reviewMessage);
+            }
+
+            const maxProfileUrl = `https://max.ru/${MAX_USERNAME}`;
 
             loadReviews();
-            showToast('💜 Спасибо! Отзыв отправлен Марьяне на модерацию');
+            showToast('💜 Спасибо! Отзыв скопирован, откроется профиль MAX');
 
             setTimeout(() => {
-                window.open(maxReviewUrl, '_blank');
+                window.open(maxProfileUrl, '_blank');
             }, 800);
 
             closeReview();
